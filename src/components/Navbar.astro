@@ -1,7 +1,22 @@
 ---
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+  match?: string;
+  children?: { href: string; label: string }[];
+}
+
+const links: NavLink[] = [
   { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang" },
+  {
+    href: "/tentang/sejarah",
+    label: "Tentang",
+    match: "/tentang",
+    children: [
+      { href: "/tentang/sejarah", label: "Sejarah" },
+      { href: "/tentang/program-kerja", label: "Program Kerja" },
+    ],
+  },
   { href: "/pengurus", label: "Pengurus" },
   { href: "/berita", label: "Berita" },
   { href: "/galeri", label: "Galeri" },
@@ -9,37 +24,58 @@ const links = [
 ];
 
 const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" ? path === "/" : path.startsWith(href);
+const isActive = (l: { href: string; match?: string }) =>
+  l.href === "/" ? path === "/" : path.startsWith(l.match ?? l.href);
 ---
 
 <header class="sticky top-0 z-50 bg-ppdi-blue text-white shadow">
   <nav class="site-container flex items-center justify-between py-3">
     <a href="/" class="flex items-center gap-3">
-  <span class="flex h-14 md:h-16 w-14 md:w-16 items-center justify-center rounded-full p-1">
-    <img src="/ppdi-logo.png" alt="Logo PPDI" class="h-full w-full object-contain" />
-  </span>
-  <span class="leading-tight">
-    <span class="block text-md font-bold">PPDI</span>
-    <span class="block text-md font-bold text-ppdi-yellow">Kabupaten Pekalongan</span>
-  </span>
-</a>
+      <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1">
+        <img src="/ppdi-logo.png" alt="Logo PPDI" class="h-full w-full object-contain" />
+      </span>
+      <span class="leading-tight">
+        <span class="block text-md font-bold">PPDI</span>
+        <span class="block text-md font-bold text-ppdi-yellow">Kabupaten Pekalongan</span>
+      </span>
+    </a>
 
     <!-- Menu desktop -->
-    <ul class="hidden gap-6 md:flex">
+    <ul class="hidden items-center gap-6 md:flex">
       {links.map((link) => (
-        <li>
+        <li class="group relative">
           <a
             href={link.href}
             class:list={[
-              "border-b-2 pb-1 transition hover:text-ppdi-yellow",
-              isActive(link.href)
-                ? "border-ppdi-yellow text-ppdi-yellow"
-                : "border-transparent",
+              "inline-flex items-center gap-1 border-b-2 pb-1 transition hover:text-ppdi-yellow",
+              isActive(link) ? "border-ppdi-yellow text-ppdi-yellow" : "border-transparent",
             ]}
           >
             {link.label}
+            {link.children && (
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            )}
           </a>
+
+          {link.children && (
+            <ul class="invisible absolute left-0 top-full min-w-44 rounded-md bg-white py-2 text-slate-800 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              {link.children.map((c) => (
+                <li>
+                  <a
+                    href={c.href}
+                    class:list={[
+                      "block px-4 py-2 text-sm hover:bg-slate-100 hover:text-ppdi-red",
+                      path === c.href ? "font-semibold text-ppdi-red" : "",
+                    ]}
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -53,21 +89,37 @@ const isActive = (href: string) =>
   </nav>
 
   <!-- Menu mobile -->
-  <ul id="mobile-menu" class="hidden border-t border-white/20 px-4 pb-3 md:hidden">
-    {links.map((link) => (
-      <li>
-        <a
-          href={link.href}
-          class:list={[
-            "block py-2",
-            isActive(link.href) ? "text-ppdi-yellow" : "",
-          ]}
-        >
-          {link.label}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div
+    id="mobile-menu"
+    class="absolute inset-x-0 top-full hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-white/20 bg-ppdi-blue/95 shadow-lg md:hidden"
+  >
+    <ul class="site-container pb-3">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={["block py-2", isActive(link) ? "text-ppdi-yellow" : ""]}
+          >
+            {link.label}
+          </a>
+          {link.children && (
+            <ul class="mb-1 border-l border-white/30 pl-4">
+              {link.children.map((c) => (
+                <li>
+                  <a
+                    href={c.href}
+                    class:list={["block py-1.5 text-sm", path === c.href ? "text-ppdi-yellow" : "text-blue-100"]}
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
 </header>
 
 <script>

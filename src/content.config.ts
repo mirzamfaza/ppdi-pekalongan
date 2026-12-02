@@ -15,9 +15,15 @@ const pengurus = defineCollection({
   schema: z.object({
     nama: z.string(),
     jabatan: z.string(),
-    desa: z.string().optional(),
+    asal: z.string().optional(),
+    keterangan: z.string().optional(),
     foto: z.string().optional(),
-    kelompok: z.enum(["Pimpinan", "Pengurus"]),
+    kelompok: z.enum([
+      "Pengurus Harian",
+      "Koordinator Bidang",
+      "Anggota Bidang",
+    ]),
+    bidang: z.string().optional(),
     urutan: z.number(),
   }),
 });

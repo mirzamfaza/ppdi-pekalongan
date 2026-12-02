@@ -1,0 +1,66 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+const pendiri = [
+  "Amat Panggung dari Pekalongan",
+  "H. Nanang Budi Haryanto dari Pekalongan",
+  "Mohammad Aidin dari Pemalang",
+  "Ubaedy Rosyidi dari Tegal",
+];
+
+const misi = [
+  "Mewujudkan cita-cita Proklamasi Kemerdekaan Negara Kesatuan Republik Indonesia berdasarkan Pancasila dan Undang-Undang Dasar 1945.",
+  "Berperan aktif mencapai tujuan Nasional dalam membangun bangsa dan membentuk manusia Indonesia seutuhnya.",
+  "Mempertinggi kesadaran dan sikap Perangkat Desa serta meningkatkan mutu dan kemampuan profesi Perangkat Desa.",
+  "Memelihara, menjaga, meningkatkan harkat dan martabat serta kesejahteraan anggota dan kesetiakawanan organisasi.",
+];
+---
+
+<Layout title="Sejarah" description="Sejarah, visi, dan misi Persatuan Perangkat Desa Indonesia (PPDI)">
+  <PageHeader
+    title="Sejarah PPDI"
+    subtitle="Persatuan Perangkat Desa Indonesia Kabupaten Pekalongan"
+  />
+
+  <div class="site-container space-y-12 py-12">
+    <section class="max-w-3xl space-y-4 leading-relaxed">
+      <h2 class="text-2xl font-bold text-ppdi-blue">Sekilas Organisasi</h2>
+      <p>
+        PPDI didirikan pada tanggal 17 Juni 2006. Persatuan Perangkat Desa Indonesia (PPDI)
+        adalah tempat terhimpunnya segenap Perangkat Desa, merupakan Organisasi Profesi,
+        Perjuangan dan Ketenagakerjaan yang berdasarkan Pancasila. Dalam perjuangannya PPDI
+        melakukan usaha untuk meningkatkan kesejahteraan anggotanya dalam bentuk pengangkatan
+        sebagai Pegawai Negeri Sipil seperti yang telah dilakukan pemerintah terhadap
+        Sekretaris Desa.
+      </p>
+      <p>
+        Logo PPDI yang digunakan sekarang telah mengalami perubahan dari logo awal berdirinya
+        PPDI. Logo ini didesain ulang oleh Moh Tahril dan Arief Gunawan dari Puskominfo PPDI,
+        dan cenderung lebih dinamis sesuai dengan perkembangan PPDI.
+      </p>
+      <p>Empat orang pendiri PPDI 2006 yang bersepakat mendirikan organisasi ini adalah:</p>
+      <ul class="list-disc space-y-1 pl-6">
+        {pendiri.map((p) => <li>{p}</li>)}
+      </ul>
+    </section>
+
+    <section class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border-t-4 border-ppdi-blue bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-ppdi-blue">Visi</h2>
+        <p class="mt-3 leading-relaxed">
+          Perangkat Desa berperan aktif menjaga, memelihara, mempertahankan Persatuan dan
+          Kesatuan Bangsa yang dijiwai semangat kekeluargaan, kesetiakawanan yang kokoh serta
+          kesejahteraan lahir batin dan kesetiakawanan organisasi baik di Daerah maupun Nasional.
+        </p>
+      </div>
+
+      <div class="rounded-lg border-t-4 border-ppdi-red bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-ppdi-red">Misi</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+          {misi.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Layout>

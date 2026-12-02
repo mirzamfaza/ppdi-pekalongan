@@ -4,43 +4,72 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import KartuPengurus from "../components/KartuPengurus.astro";
 
-const semua = await getCollection("pengurus");
-const urut = semua.sort((a, b) => a.data.urutan - b.data.urutan);
+const semua = (await getCollection("pengurus")).sort(
+  (a, b) => a.data.urutan - b.data.urutan
+);
 
-const pimpinan = urut.filter((p) => p.data.kelompok === "Pimpinan");
-const pengurus = urut.filter((p) => p.data.kelompok === "Pengurus");
+const harian = semua.filter((p) => p.data.kelompok === "Pengurus Harian");
+const koordinator = semua.filter((p) => p.data.kelompok === "Koordinator Bidang");
+const anggota = semua.filter((p) => p.data.kelompok === "Anggota Bidang");
+
+const kelompokHarian = ["Ketua", "Sekretaris", "Bendahara"].map((j) => ({
+  judul: j,
+  orang: harian.filter((p) => p.data.jabatan.startsWith(j)),
+}));
+
+const anggotaPerBidang = koordinator.map((k) => ({
+  bidang: k.data.bidang,
+  orang: anggota.filter((p) => p.data.bidang === k.data.bidang),
+}));
 ---
 
-<Layout title="Pengurus">
+<Layout title="Pengurus" description="Susunan pengurus PPDI Kabupaten Pekalongan periode 2023–2028">
   <PageHeader
     title="Struktur Pengurus"
-    subtitle="Pengurus PPDI Kabupaten Pekalongan Periode 2026–2029"
+    subtitle="Pengurus PPDI Kabupaten Pekalongan periode 2023–2028"
   />
 
-  <div class="site-container space-y-14 py-12">
+  <div class="site-container space-y-16 py-12">
     <section>
-      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Pimpinan</h2>
-      <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
-        {pimpinan.map((p) => (
-          <KartuPengurus {...p.data} besar />
+      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Pengurus Harian</h2>
+      <div class="space-y-10">
+        {kelompokHarian.map((g) => (
+          <div>
+            <h3 class="mb-4 text-lg font-semibold text-slate-600">{g.judul}</h3>
+            <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
+              {g.orang.map((p) => (
+                <KartuPengurus {...p.data} />
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </section>
 
     <section>
-      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Pengurus</h2>
-      <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
-        {pengurus.map((p) => (
+      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Koordinator Sekretaris Bidang</h2>
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+        {koordinator.map((p) => (
           <KartuPengurus {...p.data} />
         ))}
       </div>
     </section>
 
     <section>
-      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Koordinator Bidang</h2>
-      <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
-        {pengurus.map((p) => (
-          <KartuPengurus {...p.data} />
+      <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Anggota Sekretaris Bidang</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {anggotaPerBidang.map((g) => (
+          <div class="rounded-lg border-t-4 border-ppdi-blue bg-white p-5 shadow">
+            <h3 class="font-bold text-ppdi-blue">{g.bidang}</h3>
+            <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">
+              {g.orang.map((p) => (
+                <li>
+                  {p.data.nama}
+                  {p.data.asal && <span class="text-slate-500"> ({p.data.asal})</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
         ))}
       </div>
     </section>

@@ -13,4 +13,7 @@ export default defineConfig({
       },
     },
   },
+  redirects: {
+    "/tentang": "/tentang/sejarah",
+  },
 });

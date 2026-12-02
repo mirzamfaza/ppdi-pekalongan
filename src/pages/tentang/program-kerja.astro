@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+interface Program {
+  nama: string;
+  waktu: string;
+  ket?: string;
+}
+
+interface Bidang {
+  nama: string;
+  program: Program[];
+}
+
+const bidang: Bidang[] = [
+  {
+    nama: "Organisasi dan Kaderisasi",
+    program: [
+      { nama: "Sosialisasi visi dan misi PPDI Kabupaten Pekalongan", waktu: "19 kecamatan dalam 1 tahun", ket: "Jadwal menyesuaikan" },
+    ],
+  },
+  {
+    nama: "Tenaga Kerja dan Kesra",
+    program: [
+      { nama: "Koperasi simpan pinjam", waktu: "Tahun 2027" },
+      { nama: "Penjualan beras PPDI kepada anggota", waktu: "Tahun 2027" },
+      { nama: "Penggalangan dana tunjangan purna tugas", waktu: "Tahun 2027" },
+    ],
+  },
+  {
+    nama: "Informasi dan Komunikasi",
+    program: [
+      { nama: "Website PPDI", waktu: "September 2026" },
+      { nama: "Tabloid Lensa PPDI", waktu: "Maksimal Agustus 2026" },
+      { nama: "Kalender PPDI 2027", waktu: "Januari 2027" },
+      { nama: "Media sosial PPDI (Instagram, TikTok, Facebook, YouTube)", waktu: "Mei 2026" },
+    ],
+  },
+  {
+    nama: "Kerohanian",
+    program: [
+      { nama: "Peringatan Hari Besar Islam (HBI)", waktu: "Maret 2027 dan tahun 2028" },
+    ],
+  },
+  {
+    nama: "Kesenian dan Olah Raga",
+    program: [
+      { nama: "Mengikuti turnamen sepak bola", waktu: "Tahun 2026" },
+      { nama: "Mini turnamen Harlah PPDI", waktu: "Tahun 2026" },
+      { nama: "Member mini soccer pengurus PPDI", waktu: "Tahun 2026" },
+      { nama: "Jalan sehat Harlah PPDI", waktu: "Tahun 2026" },
+    ],
+  },
+  {
+    nama: "Advokasi dan Hukum",
+    program: [
+      { nama: "Terlibat dalam produksi hukum, baik perda maupun perbup yang berkaitan dengan desa", waktu: "PH dan pengurus bidang" },
+      { nama: "Memiliki mitra advokasi yang berlisensi", waktu: "Pihak ketiga" },
+    ],
+  },
+];
+---
+
+<Layout title="Program Kerja" description="Rencana program kerja per bidang PPDI Kabupaten Pekalongan">
+  <PageHeader
+    title="Program Kerja"
+    subtitle="Rencana program kerja tiap bidang PPDI Kabupaten Pekalongan"
+  />
+
+  <div class="site-container grid gap-6 py-12 md:grid-cols-2">
+    {bidang.map((b) => (
+      <section class="rounded-lg border-t-4 border-ppdi-blue bg-white p-6 shadow">
+        <h2 class="text-lg font-bold text-ppdi-blue">Sekbid. {b.nama}</h2>
+        <ul class="mt-4 space-y-4">
+          {b.program.map((p) => (
+            <li class="border-l-4 border-ppdi-yellow pl-3">
+              <p class="font-medium">{p.nama}</p>
+              <p class="mt-1 text-sm text-ppdi-red">{p.waktu}</p>
+              {p.ket && <p class="text-xs text-slate-500">{p.ket}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>

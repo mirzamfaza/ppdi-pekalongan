@@ -3,9 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 
 const kontak = [
-  { label: "Alamat", value: "Jl. Jalan Yuk, Kajen, Kabupaten Pekalongan" },
-  { label: "Email", value: "admin@ppdi-pekalongan.or.id", href: "mailto:admin@ppdi-pekalongan.or.id" },
+  { label: "Alamat", value: "Jl. Mandurorejo, Desa Tunjungsari, Kec. Kajen, Kab. Pekalongan" },
+  { label: "Email", value: "admin@ppdi-pekalongan.go.id", href: "mailto:admin@ppdi-pekalongan.go.id" },
   { label: "WhatsApp", value: "0858-4265-7676", href: "https://wa.me/6285842657676" },
+  { label: "WhatsApp", value: "0858-6962-6628", href: "https://wa.me/6285869626628" },
+  { label: "Media Sosial", value: "@ppdi.pekalongan" },
 ];
 ---
 
@@ -25,7 +27,9 @@ const kontak = [
               {item.value}
             </a>
           ) : (
-            <p class="text-lg font-medium">{item.value}</p>
+            <p class="mt-2 text-sm">Jl. Mandurorejo, Desa Tunjungsari, Kec. Kajen, Kab. Pekalongan</p>
+<p class="mt-2 text-sm">WA: 0858-4265-7676 / 0858-6962-6628</p>
+<p class="text-sm">admin@ppdi-pekalongan.go.id</p>
           )}
         </div>
       ))}
