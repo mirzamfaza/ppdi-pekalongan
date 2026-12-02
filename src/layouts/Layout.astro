@@ -11,8 +11,12 @@ interface Props {
 
 const {
   title,
-  description = "Website resmi PPDI Pekalongan",
+  description = "Website resmi Persatuan Perangkat Desa Indonesia (PPDI) Kabupaten Pekalongan",
 } = Astro.props;
+
+const judul = `${title} | PPDI Kabupaten Pekalongan`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const gambar = new URL("/og-image.png", Astro.site);
 ---
 
 <!doctype html>
@@ -20,8 +24,18 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <title>{judul}</title>
     <meta name="description" content={description} />
-    <title>{title} | PPDI Pekalongan</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/ppdi-logo.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PPDI Kabupaten Pekalongan" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={gambar} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-800">
     <Navbar />
