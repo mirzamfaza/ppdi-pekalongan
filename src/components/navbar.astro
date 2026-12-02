@@ -1,0 +1,77 @@
+---
+const links = [
+  { href: "/", label: "Beranda" },
+  { href: "/tentang", label: "Tentang" },
+  { href: "/pengurus", label: "Pengurus" },
+  { href: "/berita", label: "Berita" },
+  { href: "/galeri", label: "Galeri" },
+  { href: "/kontak", label: "Kontak" },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 bg-ppdi-blue text-white shadow">
+  <nav class="site-container flex items-center justify-between py-3">
+    <a href="/" class="flex items-center gap-3">
+  <span class="flex h-14 md:h-16 w-14 md:w-16 items-center justify-center rounded-full p-1">
+    <img src="/ppdi-logo.png" alt="Logo PPDI" class="h-full w-full object-contain" />
+  </span>
+  <span class="leading-tight">
+    <span class="block text-md font-bold">PPDI</span>
+    <span class="block text-md font-bold text-ppdi-yellow">Kabupaten Pekalongan</span>
+  </span>
+</a>
+
+    <!-- Menu desktop -->
+    <ul class="hidden gap-6 md:flex">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              "border-b-2 pb-1 transition hover:text-ppdi-yellow",
+              isActive(link.href)
+                ? "border-ppdi-yellow text-ppdi-yellow"
+                : "border-transparent",
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Tombol menu mobile -->
+    <button id="menu-btn" class="md:hidden" aria-label="Buka menu">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <ul id="mobile-menu" class="hidden border-t border-white/20 px-4 pb-3 md:hidden">
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class:list={[
+            "block py-2",
+            isActive(link.href) ? "text-ppdi-yellow" : "",
+          ]}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => menu?.classList.toggle("hidden"));
+</script>

@@ -1,0 +1,21 @@
+---
+import { formatTanggal } from "../utils/tanggal";
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  date: Date;
+}
+
+const { id, title, description, date } = Astro.props;
+---
+
+<a
+  href={`/berita/${id}`}
+  class="group block rounded-lg border-t-4 border-ppdi-blue bg-white p-6 shadow transition hover:shadow-lg"
+>
+  <p class="text-sm text-slate-500">{formatTanggal(date)}</p>
+  <h3 class="mt-2 text-lg font-bold text-ppdi-blue group-hover:text-ppdi-red">{title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+</a>

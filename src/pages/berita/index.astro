@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import KartuBerita from "../../components/KartuBerita.astro";
+
+const semua = await getCollection("berita");
+const berita = semua.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Berita">
+  <PageHeader title="Berita & Kegiatan" subtitle="Kabar terbaru dari PPDI Kabupaten Pekalongan" />
+
+  <div class="site-container grid gap-6 py-12 md:grid-cols-2 lg:grid-cols-3">
+    {berita.map((post) => (
+      <KartuBerita id={post.id} {...post.data} />
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  nama: string;
+  jabatan: string;
+  desa?: string;
+  foto?: string;
+  besar?: boolean;
+}
+
+const { nama, jabatan, desa, foto, besar = false } = Astro.props;
+
+const inisial = nama
+  .split(" ")
+  .slice(0, 2)
+  .map((k) => k[0])
+  .join("")
+  .toUpperCase();
+---
+
+<div class="overflow-hidden rounded-lg bg-white text-center shadow transition hover:shadow-lg">
+  <div class:list={["bg-slate-100", besar ? "aspect-4/5" : "aspect-square"]}>
+    {foto ? (
+      <img src={foto} alt={`Foto ${nama}`} loading="lazy" class="h-full w-full object-cover object-top" />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-ppdi-blue text-4xl font-bold text-white">
+        {inisial}
+      </div>
+    )}
+  </div>
+  <div class="border-t-4 border-ppdi-red p-4">
+    <h3 class="font-bold text-ppdi-blue">{nama}</h3>
+    <p class="text-sm font-semibold text-ppdi-red">{jabatan}</p>
+    {desa && <p class="mt-1 text-xs text-slate-500">{desa}</p>}
+  </div>
+</div>

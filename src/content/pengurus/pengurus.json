@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ketua",
+    "nama": "Purwanto, S.A.P.",
+    "jabatan": "Ketua",
+    "desa": "Desa Pucung",
+    "foto": "/pengurus/ketua.jpeg",
+    "kelompok": "Pimpinan",
+    "urutan": 1
+  },
+  {
+    "id": "wakil-ketua",
+    "nama": "Nama Wakil Ketua",
+    "jabatan": "Wakil Ketua",
+    "desa": "Desa Contoh",
+    "kelompok": "Pimpinan",
+    "urutan": 2
+  },
+  {
+    "id": "sekretaris",
+    "nama": "M. Iqbal Nurpriyanto, S.A.P.",
+    "jabatan": "Sekretaris",
+    "desa": "Desa Tunjungsari",
+    "kelompok": "Pengurus",
+    "urutan": 3
+  },
+  {
+    "id": "bendahara",
+    "nama": "Nama Bendahara",
+    "jabatan": "Bendahara",
+    "desa": "Desa Contoh",
+    "kelompok": "Pengurus",
+    "urutan": 4
+  }
+]

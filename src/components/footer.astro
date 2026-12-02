@@ -1,0 +1,30 @@
+---
+const tahun = new Date().getFullYear();
+---
+
+<footer class="mt-16 bg-blue-950 text-slate-300">
+  <div class="h-1 bg-linear-to-r from-ppdi-blue via-ppdi-red to-ppdi-yellow"></div>
+  <div class="site-container grid gap-8 py-10 md:grid-cols-3">
+    <div>
+      <h3 class="font-bold text-white">PPDI Pekalongan</h3>
+      <p class="text-sm">Persatuan Perangkat Desa Indonesia</p>
+      <img src="/ppdi-logo.png" alt="Logo PPDI" class="pt-4 h-20 w-20 object-contain" />
+    </div>
+    <div>
+      <h3 class="font-bold text-white">Menu</h3>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a href="/tentang" class="hover:text-ppdi-yellow">Tentang</a></li>
+        <li><a href="/pengurus" class="hover:text-ppdi-yellow">Pengurus</a></li>
+        <li><a href="/berita" class="hover:text-ppdi-yellow">Berita</a></li>
+        <li><a href="/kontak" class="hover:text-ppdi-yellow">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-white">Kontak</h3>
+      <p class="mt-2 text-sm">Jl. Jalan Yuk, Kecamatan Kajen, Kabupaten Pekalongan</p>
+    </div>
+  </div>
+  <p class="border-t border-slate-800 py-4 text-center text-xs">
+    © {tahun} PPDI Pekalongan. Hak cipta dilindungi.
+  </p>
+</footer>

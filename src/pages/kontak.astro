@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const kontak = [
+  { label: "Alamat", value: "Jl. Jalan Yuk, Kajen, Kabupaten Pekalongan" },
+  { label: "Email", value: "admin@ppdi-pekalongan.or.id", href: "mailto:admin@ppdi-pekalongan.or.id" },
+  { label: "WhatsApp", value: "0858-4265-7676", href: "https://wa.me/6285842657676" },
+];
+---
+
+<Layout title="Kontak">
+  <PageHeader
+    title="Hubungi Kami"
+    subtitle="Sekretariat PPDI Kabupaten Pekalongan"
+  />
+
+  <div class="site-container grid gap-8 py-12 md:grid-cols-2">
+    <div class="space-y-4">
+      {kontak.map((item) => (
+        <div class="rounded-lg border-l-4 border-ppdi-red bg-white p-5 shadow">
+          <p class="text-sm font-semibold uppercase text-slate-500">{item.label}</p>
+          {item.href ? (
+            <a href={item.href} class="text-lg font-medium text-ppdi-blue hover:underline">
+              {item.value}
+            </a>
+          ) : (
+            <p class="text-lg font-medium">{item.value}</p>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="flex min-h-64 items-center justify-center rounded-lg bg-slate-200 text-slate-500">
+      Peta lokasi (Google Maps) dipasang di sini
+    </div>
+  </div>
+</Layout>
