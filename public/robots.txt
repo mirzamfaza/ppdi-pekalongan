@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ppdi-pekalongan.netlify.app/sitemap-index.xml

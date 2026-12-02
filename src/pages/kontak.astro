@@ -27,16 +27,25 @@ const kontak = [
               {item.value}
             </a>
           ) : (
-            <p class="mt-2 text-sm">Jl. Mandurorejo, Desa Tunjungsari, Kec. Kajen, Kab. Pekalongan</p>
-            <p class="mt-2 text-sm">WA: 0858-4265-7676 / 0858-6962-6628</p>
-            <p class="text-sm">admin@ppdi-pekalongan.go.id</p>
+            <p class="mt-2 text-sm">Jl. Mandurorejo, Desa Tanjungsari, Kec. Kajen, Kab. Pekalongan</p>
           )}
         </div>
       ))}
     </div>
 
     <div class="flex min-h-64 items-center justify-center rounded-lg bg-slate-200 text-slate-500">
-      Peta lokasi (Google Maps) dipasang di sini
+      <div class="flex flex-col gap-3">
+        <div class="min-h-72 flex-1 overflow-hidden rounded-lg shadow">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1664.9083346368307!2d109.59188145517555!3d-7.027888732623637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e701febf4d66ab9%3A0x88a733f6c5833989!2sJl.%20Mandurorejo%20Kajen%2C%20Kabupaten%20Pekalongan%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1796199257804!5m2!1sid!2sid"
+            title="Lokasi sekretariat PPDI Kabupaten Pekalongan"
+            class="h-full min-h-120 w-full min-w-120 border-0"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
     </div>
   </div>
 </Layout>
