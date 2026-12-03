@@ -42,7 +42,8 @@
     "asal": "Kedungwuni",
     "kelompok": "Pengurus Harian",
     "urutan": 5,
-    "keterangan": "Bidang Keuangan dan Usaha"
+    "keterangan": "Bidang Keuangan dan Usaha",
+    "foto": "/pengurus/05-m-rifda-ujza.png"
   },
   {
     "id": "06-m-iqbal-nurpriyanto",
@@ -50,7 +51,8 @@
     "jabatan": "Sekretaris",
     "asal": "Siwalan",
     "kelompok": "Pengurus Harian",
-    "urutan": 6
+    "urutan": 6,
+    "foto": "/pengurus/06-m-iqbal-nurpriyanto.png"
   },
   {
     "id": "07-fika-anggraini",
