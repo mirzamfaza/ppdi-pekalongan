@@ -38,7 +38,7 @@ const anggotaPerBidang = koordinator.map((k) => ({
             <h3 class="mb-4 text-lg font-semibold text-slate-600">{g.judul}</h3>
             <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
               {g.orang.map((p) => (
-                <KartuPengurus {...p.data} />
+                <KartuPengurus id={p.id} {...p.data} />
               ))}
             </div>
           </div>
@@ -50,7 +50,7 @@ const anggotaPerBidang = koordinator.map((k) => ({
       <h2 class="mb-6 text-2xl font-bold text-ppdi-blue">Koordinator Sekretaris Bidang</h2>
       <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
         {koordinator.map((p) => (
-          <KartuPengurus {...p.data} />
+          <KartuPengurus id={p.id} {...p.data} />
         ))}
       </div>
     </section>
