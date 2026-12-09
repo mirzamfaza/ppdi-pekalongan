@@ -28,7 +28,7 @@ export default defineConfig({
     "/tentang": "/tentang/sejarah",
   },
 
-  integrations: [react(), markdoc(), ...(isDev ? [keystatic()] : [])],
+  integrations: [react(), markdoc(), keystatic()],
   adapter: netlify({
     devFeatures: {
       images: true,

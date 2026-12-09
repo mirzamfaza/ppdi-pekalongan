@@ -1,7 +1,10 @@
 import { config, fields, collection } from "@keystatic/core";
 
 export default config({
-  storage: { kind: "local" },
+  storage: import.meta.env.PROD ? { kind: "cloud" } : { kind: "local" },
+  cloud: {
+    project: "ppdi-pekalongan/berita-ppdi",
+  },
   ui: { brand: { name: "PPDI Kabupaten Pekalongan" } },
   collections: {
     berita: collection({
