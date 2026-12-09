@@ -77,7 +77,8 @@
     "jabatan": "Sekretaris 3",
     "asal": "Wiradesa",
     "kelompok": "Pengurus Harian",
-    "urutan": 9
+    "urutan": 9,
+    "foto": "/pengurus/09-m-arif-ma-sum.png"
   },
   {
     "id": "10-tegar-afia-teras",
@@ -85,7 +86,8 @@
     "jabatan": "Sekretaris 4",
     "asal": "Kajen",
     "kelompok": "Pengurus Harian",
-    "urutan": 10
+    "urutan": 10,
+    "foto": "/pengurus/10-tegar-afia-teras.png"
   },
   {
     "id": "11-firdaus-ifanda",
